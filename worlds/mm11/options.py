@@ -203,7 +203,7 @@ class WeaknessPlando(OptionDict):
 
 class MusicShuffle(Choice):
     """
-    Shuffle the music that plays in every stage
+    Shuffle the music that plays in every stage.
     """
     display_name = "Music Shuffle"
     option_none = 0
@@ -211,6 +211,7 @@ class MusicShuffle(Choice):
     option_randomized = 2
     option_no_music = 3
     default = 0
+
 
 
 @dataclass
