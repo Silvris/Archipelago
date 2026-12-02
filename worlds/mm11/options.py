@@ -211,6 +211,7 @@ class MusicShuffle(Choice):
     option_randomized = 2
     option_no_music = 3
     default = 0
+    visibility = Visibility.none
 
 
 
