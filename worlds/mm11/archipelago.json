@@ -1,6 +1,6 @@
 {
   "game": "Mega Man 11",
   "authors": ["Silvris"],
-  "world_version": "0.0.1",
-  "minimum_ap_version": "0.6.4"
+  "world_version": "0.1.0",
+  "minimum_ap_version": "0.6.8"
 }

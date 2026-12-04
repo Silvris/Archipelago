@@ -25,6 +25,7 @@ goal_map = {
     "Medals": 4,
 }
 
+
 class MM11WebWorld(WebWorld):
     theme = "partyTime"
     tutorials = [
@@ -42,7 +43,9 @@ class MM11WebWorld(WebWorld):
 
 class MM11World(World):
     """
-    MM11
+    While reminiscing on his university days, Dr. Wily remembers a former project of his: the Double Gear System.
+    Upon completing it, he captures 8 robots from Dr. Light's Lab and reprograms them. Reluctantly, Dr. Light
+    installs the Double Gear into Mega Man to assist him against the rogue robots.
     """
 
     game = "Mega Man 11"
