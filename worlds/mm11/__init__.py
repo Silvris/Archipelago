@@ -159,7 +159,7 @@ class MM11World(World):
             total_checks += 21
         if self.options.consumables in (Consumables.option_weapon_health,
                                         Consumables.option_all):
-            total_checks += 152
+            total_checks += 153
         remaining = total_checks - len(itempool)
         medal_count = min(remaining, self.options.total_medals.value
                                      if "Medals" in self.options.wily_stage_unlock else 0)

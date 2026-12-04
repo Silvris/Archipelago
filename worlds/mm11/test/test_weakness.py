@@ -11,7 +11,7 @@ def validate_wily(base: MM11TestBase, boss_list: list[int]) -> None:
     weapon_energy = {idx: 56 for idx in range(1, 9)}
     wily_flexibility: list[tuple[int, float]] = sorted({idx: base.world.bosses[idx].get_flexibility()
                                                           for idx in boss_list}.items(), key=lambda x: x[1])
-    wily_weapons = {}
+    wily_weapons = {boss: [] for boss in boss_list}
     while wily_flexibility:
         idx, _ = wily_flexibility.pop(0)
         defeated, used = base.world.bosses[idx].can_defeat(weapon_energy)
@@ -27,8 +27,8 @@ def validate_wily(base: MM11TestBase, boss_list: list[int]) -> None:
 class WeaknessTests(MM11TestBase):
     def test_that_every_boss_has_a_weakness(self) -> None:
         world = self.multiworld.worlds[self.player]
-        for boss in world.bosses:
-            self.assertTrue(boss.get_weakness())
+        for i, boss in world.bosses.items():
+            self.assertTrue(boss.get_weaknesses())
 
     def test_wily_3(self) -> None:
         validate_wily(self, list(range(8)))

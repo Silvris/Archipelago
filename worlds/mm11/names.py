@@ -228,8 +228,9 @@ tundra_man_c20 = "Tundra Man Stage - Health Energy 11"  # 0x1000
 tundra_man_c21 = "Tundra Man Stage - Health Energy 12"  # 0x2000
 tundra_man_c22 = "Tundra Man Stage - Weapon Energy 4"  # 0x800
 tundra_man_c23 = "Tundra Man Stage - Big Bolt 5"  # 0x10000
-tundra_man_c24 = "Tundra Man Stage - E-Tank"  # 0x8000 # Speed + (Pile | Spike Boots)
-tundra_man_c25 = "Tundra Man Stage - 1-Up 2"  # 0x4000
+tundra_man_c24 = "Tundra Man Stage - Health Energy 13" # 0x2000000
+tundra_man_c25 = "Tundra Man Stage - E-Tank"  # 0x8000 # Speed + (Pile | Spike Boots)
+tundra_man_c26 = "Tundra Man Stage - 1-Up 2"  # 0x4000
 
 torch_man_c1 = "Torch Man Stage - Small Bolt 1"  # 0x4000
 torch_man_c2 = "Torch Man Stage - Small Bolt 2"  # 0x8000

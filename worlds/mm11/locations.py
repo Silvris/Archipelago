@@ -158,8 +158,9 @@ mm11_regions: dict[str, RegionData] = {
         names.tundra_man_c21: LocationData(0x6015, energy=True),
         names.tundra_man_c22: LocationData(0x6016, energy=True),
         names.tundra_man_c23: LocationData(0x6017, energy=True),
-        names.tundra_man_c24: LocationData(0x6018, oneup_tank=True),
+        names.tundra_man_c24: LocationData(0x6018, energy=True),
         names.tundra_man_c25: LocationData(0x6019, oneup_tank=True),
+        names.tundra_man_c26: LocationData(0x601A, oneup_tank=True),
     }, [names.tundra_man_stage], []),
 
     "Torch Man Stage": RegionData({
