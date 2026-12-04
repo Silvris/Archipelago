@@ -185,7 +185,7 @@ class Boss:
     damage: dict[DamageType, int]
     default_health: float = 56.0
 
-    def __copy__(self):
+    def __copy__(self) -> "Boss":
         return Boss(self.name, {d_type: damage for d_type, damage in self.damage.items()},
                     default_health=self.default_health)
 
@@ -323,7 +323,7 @@ class Boss:
         # finally apply
         self.damage = new_weaknesses
 
-    def set_damage(self, damage: dict[int, int]):
+    def set_damage(self, damage: dict[int, int]) -> None:
         # Internal, used for UT
         for damage_type, damage_val in damage.items():
             self.damage[DamageType(damage_type)] = damage_val

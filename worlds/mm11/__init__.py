@@ -5,15 +5,16 @@ from typing import Any, TYPE_CHECKING, TextIO
 from BaseClasses import Tutorial, ItemClassification, MultiWorld
 from Options import OptionError
 from worlds.AutoWorld import World, WebWorld
+from .boss import bosses
 from .color import check_for_known_worlds
 from .items import (item_table, item_names, MM11Item, filler_item_weights, robot_master_weapon_table,
                     stage_access_table, extra_item_table, lookup_item_to_id)
 from .locations import (MM11Location, mm11_regions, MM11Region, lookup_location_to_id,
                         location_groups)
 from .names import (wily_4_boss, charge_buster, block_man_stage, acid_man_stage, impact_man_stage, bounce_man_stage,
-                    fuse_man_stage, tundra_man_stage, torch_man_stage, blast_man_stage)
+                    fuse_man_stage, tundra_man_stage, torch_man_stage, blast_man_stage, gear_medal)
 from .options import MM11Options, Consumables
-from .rules import set_rules, robot_masters, weapons_to_name, bosses
+from .rules import set_rules, robot_masters, weapons_to_name
 logger = logging.getLogger("Mega Man 11")
 
 if TYPE_CHECKING:
@@ -93,14 +94,14 @@ class MM11World(World):
         if regen and self.game in regen:
             slot_data: dict[str, Any] = regen[self.game]
             self.options.wily_stage_unlock.value.clear()
-            goal_int = slot_data.get("goal")
+            goal_int = slot_data.get("goal", 0)
             for key, val in goal_map.items():
                 if goal_int & val:
                     self.options.wily_stage_unlock.value.add(key)
-            self.options.rbm_requirement.value = slot_data.get("rbm_requirement")
-            self.options.weapon_requirement.value = slot_data.get("weapon_requirement")
-            self.options.wily_3_requirement.value = slot_data.get("wily_3_requirement")
-            self.medal_goal = slot_data.get("medal_goal")
+            self.options.rbm_requirement.value = slot_data.get("rbm_requirement", 8)
+            self.options.weapon_requirement.value = slot_data.get("weapon_requirement", 8)
+            self.options.wily_3_requirement.value = slot_data.get("wily_3_requirement", 8)
+            self.medal_goal = slot_data.get("medal_goal", 0)
             self.wily_3_weapons = {int(key): value for key, value in slot_data["wily_3_weapons"].items()}
             self.wily_4_weapons = {int(key): value for key, value in slot_data["wily_4_weapons"].items()}
             for i, key in enumerate(
@@ -168,7 +169,7 @@ class MM11World(World):
                                      if "Medals" in self.options.wily_stage_unlock else 0)
         unfilled = remaining - medal_count
         self.medal_goal = math.floor(medal_count * (self.options.medal_requirement.value / 100))
-        itempool += [self.create_item(names.gear_medal) for _ in range(medal_count)]
+        itempool += [self.create_item(gear_medal) for _ in range(medal_count)]
         itempool.extend([self.create_item(name)
                          for name in self.random.choices(list(filler_item_weights.keys()),
                                                          weights=list(filler_item_weights.values()),
@@ -177,7 +178,7 @@ class MM11World(World):
 
     set_rules = set_rules
 
-    def pre_output(self):
+    def pre_output(self) -> None:
         check_for_known_worlds()
 
     def write_spoiler(self, spoiler_handle: TextIO) -> None:

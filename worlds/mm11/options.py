@@ -45,7 +45,7 @@ class GoalRequirements(OptionSet):
         "Weapons",
         "Medals",
     ]
-    default = ["Weapons"]
+    default = frozenset(["Weapons"])
 
 class RequiredRBMs(Range):
     """

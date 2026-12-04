@@ -72,7 +72,7 @@ MM11_NES_COLORS: dict[str, tuple[int, int]] = {
 }
 
 
-def check_for_known_worlds():
+def check_for_known_worlds() -> None:
     if "worlds.mm1" in sys.modules:
         try:
             mm1 = sys.modules["worlds.mm1"]

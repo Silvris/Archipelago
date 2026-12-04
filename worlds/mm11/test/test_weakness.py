@@ -2,7 +2,7 @@ import typing
 from math import ceil
 
 from .bases import MM11TestBase
-from ..rules import bosses
+from ..boss import DamageType
 
 
 # Need to figure out how this test should work
@@ -11,7 +11,7 @@ def validate_wily(base: MM11TestBase, boss_list: list[int]) -> None:
     weapon_energy = {idx: 56 for idx in range(1, 9)}
     wily_flexibility: list[tuple[int, float]] = sorted({idx: base.world.bosses[idx].get_flexibility()
                                                           for idx in boss_list}.items(), key=lambda x: x[1])
-    wily_weapons = {boss: [] for boss in boss_list}
+    wily_weapons: dict[int, list[DamageType]] = {boss: [] for boss in boss_list}
     while wily_flexibility:
         idx, _ = wily_flexibility.pop(0)
         defeated, used = base.world.bosses[idx].can_defeat(weapon_energy)

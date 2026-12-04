@@ -8,8 +8,8 @@ from .boss import bosses, damage_type_to_weapons, weapon_to_main_damage, DamageT
 from .locations import get_boss_locations, mm11_regions
 from .options import SpeedPlatforming, RequiredRBMs, RequiredWeapons
 from rule_builder.field_resolvers import FromOption, FromWorldAttr
-from rule_builder.rules import (CanReachLocation, HasAll, Has, AtLeast, Rule, True_, False_, OptionFilter, And,
-                                HasGroupUnique)
+from rule_builder.options import OptionFilter
+from rule_builder.rules import CanReachLocation, HasAll, Has, AtLeast, Rule, True_, False_, And, HasGroupUnique
 
 if TYPE_CHECKING:
     from . import MM11World
@@ -71,8 +71,11 @@ class CanDefeatEnoughRBMs(Rule["MM11World"], game="Mega Man 11"):
             explain_str = f"Required RBMs: {self.required}"
             for boss, reqs in self.boss_requirements:
                 if boss in robot_masters:
-                    verb = "Can Defeat" if state.has_all(map(lambda x: weapons_to_name[x], reqs), self.player) \
-                        else "Cannot Defeat"
+                    if state:
+                        verb = "Can Defeat" if state.has_all(map(lambda x: weapons_to_name[x], reqs), self.player) \
+                            else "Cannot Defeat"
+                    else:
+                        verb = ", ".join(map(lambda x: weapons_to_name[x], reqs))
                     explain_str += f"\n{robot_masters[boss][:-9]}: {verb}"
             return explain_str
 
@@ -179,7 +182,7 @@ def wily_validate(world: "MM11World", boss_list: list[int]) -> dict[int, list[Da
     weapon_energy = {idx: 56 for idx in range(1, 9)}
     wily_flexibility: list[tuple[int, float]] = sorted({idx: world.bosses[idx].get_flexibility()
                                                           for idx in boss_list}.items(), key=lambda x: x[1])
-    wily_weapons = {boss: [] for boss in boss_list}
+    wily_weapons: dict[int, list[DamageType]] = {boss: [] for boss in boss_list}
     while wily_flexibility:
         idx, _ = wily_flexibility.pop(0)
         defeated, used = world.bosses[idx].can_defeat(weapon_energy)
@@ -202,7 +205,7 @@ def wily_validate(world: "MM11World", boss_list: list[int]) -> dict[int, list[Da
                 for weapon in damage_type_to_weapons[d_type]:
                     if weapon in weapon_energy:
                         # don't have consider buster/gear energy
-                        weapon_energy[weapon] -= (used[d_type] * cost_per_damage_type[d_type])
+                        weapon_energy[weapon] -= int(used[d_type] * cost_per_damage_type[d_type])
             wily_weapons[idx].extend(x for x in used.keys())
     return wily_weapons
 
@@ -256,7 +259,7 @@ def set_rules(world: "MM11World") -> None:
             raise Exception(f"Attempted to have {world.bosses[i].name} with no weakness! Seed: {world.multiworld.seed}")
         for location in boss_locations:
             static_rule = STATIC_LOCATION_RULES.get(location, True_())
-            weapon_rule = False_()
+            weapon_rule: Rule = False_()
             if i == 10:
                 weapon_rule = True_()
             for weapon_group in weapons:
