@@ -202,8 +202,9 @@ fuse_man_c5 = "Fuse Man Stage - Health Energy 3"  # 0x80
 fuse_man_c6 = "Fuse Man Stage - Health Energy 4"  # 0x20
 fuse_man_c7 = "Fuse Man Stage - Health Energy 5"  # 0x40
 fuse_man_c8 = "Fuse Man Stage - Health Energy 6"  # 0x100
-fuse_man_c9 = "Fuse Man Stage - E-Tank"  # 0x4
-fuse_man_c10 = "Fuse Man Stage - Health Energy 7"  # 0x200
+fuse_man_c9 = "Fuse Man Stage - Big Bolt 2"  # 0x400
+fuse_man_c10 = "Fuse Man Stage - E-Tank"  # 0x4
+fuse_man_c11 = "Fuse Man Stage - Health Energy 7"  # 0x200
 
 tundra_man_c1 = "Tundra Man Stage - Health Energy 1"  # 0x10
 tundra_man_c2 = "Tundra Man Stage - 1-Up 1"  # 0x1
