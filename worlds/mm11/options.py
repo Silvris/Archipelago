@@ -1,9 +1,7 @@
 from dataclasses import dataclass
-
 from Options import (Choice, Toggle, DeathLink, TextChoice, Range, OptionDict, PerGameCommonOptions, Visibility,
                      OptionSet)
 from schema import Schema, And, Use, Optional
-from . import names
 from .boss import DamageType, boss_names
 
 
@@ -32,6 +30,7 @@ class StartingRobotMaster(Choice):
     option_blast_man = 7
     default = "random"
 
+
 class GoalRequirements(OptionSet):
     """
     What requirements will need to be fulfilled in order for Wily's Gear Fortress to be unlocked:
@@ -47,6 +46,7 @@ class GoalRequirements(OptionSet):
     ]
     default = frozenset(["Weapons"])
 
+
 class RequiredRBMs(Range):
     """
     Number of Robot Masters required to be defeated in order to unlock Wily's Gear Fortress.
@@ -57,6 +57,7 @@ class RequiredRBMs(Range):
     range_end = 8
     default = 4
 
+
 class RequiredWeapons(Range):
     """
     Number of weapons required to be received in order to unlock Wily's Gear Fortress.
@@ -66,6 +67,7 @@ class RequiredWeapons(Range):
     range_start = 1
     range_end = 8
     default = 4
+
 
 class TotalMedals(Range):
     """
@@ -87,6 +89,7 @@ class RequiredMedals(Range):
     range_start = 1
     range_end = 100
     default = 66
+
 
 class Consumables(Choice):
     """
@@ -163,7 +166,7 @@ class StrictWeaknesses(Choice):
 class RandomWeaknesses(Choice):
     """
     None: Bosses will have their regular weaknesses.
-    Shuffled: Weapon damage will be shuffled amongst the weapons, so Shadow Blade may do Top Spin damage.
+    Shuffled: Weapon damage will be shuffled amongst the weapons, so Block Dropper may do Pile Driver damage.
     Randomized: Weapon damage will be fully randomized.
     """
     display_name = "Random Boss Weaknesses"
@@ -212,7 +215,6 @@ class MusicShuffle(Choice):
     option_no_music = 3
     default = 0
     visibility = Visibility.none
-
 
 
 @dataclass
