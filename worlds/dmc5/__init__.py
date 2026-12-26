@@ -34,7 +34,11 @@ class DMC5World(World):
     def create_items(self):
         itempool = []
         if True: # self.options.mode in [GameMode.option_classic, GameMode.option_all]:
-            first_chapter = self.random.choice(list(chapter_items.keys()))
+            first_chapter_options = []
+            for name in chapter_items.keys():
+                if name != "M20: True Power (Nero)":
+                    first_chapter_options.append(name)
+            first_chapter = self.random.choice(list(first_chapter_options))
             itempool.extend(self.create_item(name) for name in chapter_items if name != first_chapter and
                             (name not in all_locations or not all_locations[name].event_item))
             self.multiworld.push_precollected(self.create_item(first_chapter))

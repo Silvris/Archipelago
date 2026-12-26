@@ -30,14 +30,16 @@ def can_access_vergil(state: "CollectionState", player: int):
 
 def set_rules(world: "DMC5World"):
     # Goal Completion
+    player = world.player
+
     if True:  # self.options.mode == GameMode.option_classic:
-        world.multiworld.completion_condition[world.player] = lambda state: state.has("Victory against Vergil",
+        world.multiworld.completion_condition[player] = lambda state: state.has("Victory against Vergil",
                                                                                       world.player)
     elif False:  # self.options.mode == GameMode.option_vergil:
-        world.multiworld.completion_condition[world.player] = lambda state: state.has("Victory against Dante",
+        world.multiworld.completion_condition[player] = lambda state: state.has("Victory against Dante",
                                                                                       world.player)
     else:
-        world.multiworld.completion_condition[world.player] = lambda state: state.has_all(["Victory against Vergil",
+        world.multiworld.completion_condition[player] = lambda state: state.has_all(["Victory against Vergil",
                                                                                            "Victory against Dante"],
                                                                                           world.player)
     if True:  # self.options.mode in [GameMode.option_classic, GameMode.option_all]:
